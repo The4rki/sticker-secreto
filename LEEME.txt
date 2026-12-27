@@ -1,0 +1,16 @@
+Sticker Secreto - código fuente
+
+Lee README.md (cómo construir y verificar) y GUIA-DE-USUARIO.md (cómo usarla).
+
+plantilla.html   Página y estilos.
+app.js           Interfaz: fotos, selección, crear y leer.
+nucleo\          Cifrado, códigos, inserción, lector, IA y OpenCV.js.
+modelos\         Las dos redes: u2netp.onnx y magic_touch.tflite.
+construir.ps1    Une todo en un solo archivo: Sticker-Secreto.html (Windows, o pwsh en macOS/Linux)
+construir.py     Lo mismo con Python 3.8 o superior
+
+Para reconstruir la aplicación en Windows, abre PowerShell en esta carpeta y ejecuta:
+powershell -ExecutionPolicy Bypass -File .\construir.ps1
+
+Licencias: código propio de The Arki, MIT (LICENSE). OpenCV.js 4.13.0, U2-Net pequeño
+(Qin et al.) y Magic Touch de Google MediaPipe: Apache 2.0 (AVISOS-DE-TERCEROS.md).

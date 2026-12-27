@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sticker Secreto</title>
+<style>
+:root{--fondo:#0b1020;--panel:#121a30;--linea:#2a3a5a;--texto:#eef3ff;--suave:#b4c2de;--azul:#5b9bff;--verde:#58e0a0;--aviso:#f2b266}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--texto);font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:920px;margin:0 auto;padding:32px 16px 48px}
+h1{font-size:40px;line-height:1.1;margin:0 0 8px}
+h2{font-size:24px;margin:0 0 12px}
+p{margin:0 0 12px}
+.suave{color:var(--suave)}
+section{background:var(--panel);border:1px solid var(--linea);border-radius:16px;padding:24px;margin:24px 0}
+label{display:block;margin:16px 0 0;font-weight:600}
+input,textarea,button{font:inherit}
+input[type=password],textarea{display:block;width:100%;margin-top:6px;padding:10px 12px;border:1px solid var(--linea);border-radius:8px;background:var(--fondo);color:var(--texto)}
+input[type=file]{display:block;margin-top:8px;max-width:100%}
+textarea{min-height:96px;resize:vertical}
+button{border:1px solid var(--linea);border-radius:8px;padding:9px 14px;background:#1b2744;color:var(--texto);cursor:pointer}
+button.principal{background:var(--azul);border-color:var(--azul);color:#0b1020;font-weight:700;margin-top:16px}
+button[aria-pressed=true]{border-color:var(--verde);color:var(--verde)}
+button:disabled,input:disabled,textarea:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+.fila{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#fotos button{padding:4px;width:84px;font-size:14px}
+#fotos canvas{display:block;width:100%;border-radius:5px}
+#editor{display:block;width:100%;max-width:512px;aspect-ratio:1;touch-action:none;cursor:crosshair;border-radius:10px;background:#fff}
+#grosorCaja{display:flex;align-items:center;gap:10px;font-weight:400;margin:0 0 12px}
+[role=status]{white-space:pre-wrap;margin:12px 0 0;color:var(--verde)}
+[role=status].error{color:var(--aviso)}
+#descargas a{display:inline-block;color:var(--azul);margin:0 0 8px}
+#descargas figure{margin:0;width:150px}
+#descargas img{display:block;width:100%;border-radius:8px}
+#cancelar{position:fixed;right:16px;bottom:16px;background:var(--aviso);border-color:var(--aviso);color:#0b1020;font-weight:700}
+footer{font-size:14px;color:var(--suave)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main><!--SOLO-PLANTILLA--><p style="background:#f2b266;color:#0b1020;padding:16px;border-radius:8px;font-weight:700">Este archivo es solo una pieza del código y no funciona solo. Abre Sticker-Secreto.html.</p><!--/SOLO-PLANTILLA-->
+<h1>Sticker Secreto</h1>
+<p class="suave">Esconde un mensaje cifrado en cinco fotos y recupéralo de los stickers. Todo ocurre en este equipo, sin internet.</p>
+
+<section>
+<h2>1. Elige las fotos</h2>
+<label for="covers">Cinco fotos, o una sola que se usará cinco veces</label>
+<input id="covers" type="file" multiple accept="image/png,image/jpeg,image/webp">
+<p id="estadoFotos" role="status"></p>
+<div id="seleccion" hidden>
+<div id="fotos" class="fila"></div>
+<p class="suave">El verde es lo que debería quedar en el sticker. Si falta o sobra algo, corrígelo tocando la foto.</p>
+<div class="fila" id="herramientas">
+<button data-tool="tap" aria-pressed="true">Elegir objeto</button>
+<button data-tool="tapadd" aria-pressed="false">Añadir parte</button>
+<button data-tool="add" aria-pressed="false">Pincel</button>
+<button data-tool="remove" aria-pressed="false">Borrador</button>
+<button id="undo">Deshacer</button>
+</div>
+<label id="grosorCaja" hidden>Grosor <input id="radius" type="range" min="2" max="40" value="12"></label>
+<canvas id="editor" width="512" height="512" aria-label="Foto con el objeto seleccionado en verde"></canvas>
+</div>
+</section>
+
+<section>
+<h2>2. Esconde el mensaje</h2>
+<label for="message">Mensaje</label>
+<textarea id="message"></textarea>
+<p id="counter" class="suave"></p>
+<label for="createPass">Contraseña (12 caracteres o más)</label>
+<input id="createPass" type="password" autocomplete="off">
+<button id="create" class="principal">Crear imágenes</button>
+<p id="estadoCrear" role="status"></p>
+<div id="descargas"></div>
+</section>
+
+<section>
+<h2>3. Lee los stickers</h2>
+<label for="received">Stickers recibidos, con su fondo transparente</label>
+<input id="received" type="file" multiple accept="image/png,image/webp,image/jpeg">
+<label for="readPass">Contraseña</label>
+<input id="readPass" type="password" autocomplete="off">
+<button id="read" class="principal">Leer mensaje</button>
+<p id="estadoLeer" role="status"></p>
+<div id="salida" hidden>
+<label for="result">Mensaje</label>
+<textarea id="result" readonly></textarea>
+</div>
+</section>
+
+<footer>The Arki · MIT. Incluye OpenCV 4.13.0 (Apache 2.0), U²-Net pequeño (Qin et al., Apache 2.0) y Magic Touch de Google MediaPipe (Apache 2.0). Detalles en AVISOS-DE-TERCEROS.md.</footer>
+</main>
+<button id="cancelar" hidden>Cancelar</button>
+{{SCRIPTS}}
+</body>
+</html>
